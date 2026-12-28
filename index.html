@@ -74,11 +74,7 @@
 
         .input-group { position: relative; margin-bottom: 20px; text-align: left; }
         .input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
-        .password-wrapper { position: relative; }
-        .password-wrapper input { width: 100%; padding: 12px 40px 12px 15px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; transition: 0.3s; }
-        .password-wrapper input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-        .toggle-password { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--secondary); }
-        
+                
         .btn-login { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
         .btn-login:hover { background: var(--primary-dark); transform: scale(1.02); }
 
@@ -284,17 +280,7 @@
         <h2 id="loginBrandTitle" style="color:var(--primary); margin: 0 0 5px 0;">KIOS MINI PRO</h2>
         <h3 class="login-title">Selamat Datang</h3>
         <p class="login-subtitle">Silakan login untuk melanjutkan</p>
-        
-        <form onsubmit="event.preventDefault(); doLogin();">
-            <div class="input-group">
-                <label>Password</label>
-                <div class="password-wrapper">
-                    <input type="password" id="loginPass" placeholder="Masukkan password..." autofocus>
-                    <i class="fa-solid fa-eye toggle-password" onclick="togglePass('loginPass', this)"></i>
-                </div>
-            </div>
-            <button type="submit" class="btn-login">MASUK <i class="fa-solid fa-arrow-right"></i></button>
-        </form>
+                
     </div>
 </div>
 
@@ -517,15 +503,7 @@
                     <label>Footer Struk</label>
                     <input id="setShopFooter" class="form-control" onchange="saveConfig()">
                 </div>
-                <h3 style="margin-top:20px; border-top:1px solid var(--border); padding-top:20px;">Keamanan</h3>
-                <div class="form-group">
-                    <label>Ganti Password Login (Default: admin)</label>
-                    <div class="password-wrapper" style="max-width:300px;">
-                        <input type="password" id="setNewPass" class="form-control" placeholder="Password baru...">
-                        <i class="fa-solid fa-eye toggle-password" onclick="togglePass('setNewPass', this)"></i>
-                    </div>
-                    <button class="btn btn-primary" style="margin-top:10px;" onclick="changePassword()">Simpan Password</button>
-                </div>
+                
             </div>
             
             <div class="stat-box" style="display:block;">
@@ -700,7 +678,7 @@
         customers: [],
         transactions: [],
         debtHistory: [],
-        config: { name: 'KIOS MINI PRO', footer: 'Terimakasih telah berbelanja', password: 'admin', firebaseUrl: '' }
+        
     };
     
     let cart = [];
@@ -800,7 +778,7 @@
     function loadData() {
         const saved = localStorage.getItem('kiosmini_desktop');
         if(saved) db = JSON.parse(saved);
-        if(!db.config) db.config = { name: 'KIOS MINI PRO', footer: 'Terimakasih telah berbelanja', password: 'admin', firebaseUrl: '' };
+        
         if(!db.debtHistory) db.debtHistory = [];
         if(!db.products) db.products = [];
         if(!db.customers) db.customers = [];
@@ -901,15 +879,6 @@
 
     // --- LOGIN LOGIC ---
     function doLogin() {
-        const pass = document.getElementById('loginPass').value;
-        if(pass === db.config.password) {
-            document.getElementById('login-view').style.display = 'none';
-            document.getElementById('app-view').style.display = 'flex';
-            document.getElementById('loginPass').value = ''; 
-            nav('dashboard');
-            showToast('Login berhasil', 'success');
-        } else {
-            showToast('Password salah!', 'error');
         }
     }
 
@@ -920,27 +889,8 @@
             showToast('Anda telah keluar', 'info');
         });
     }
-
-    function togglePass(inputId, icon) {
-        const input = document.getElementById(inputId);
-        if(input.type === 'password') {
-            input.type = 'text';
-            icon.classList.replace('fa-eye', 'fa-eye-slash');
-        } else {
-            input.type = 'password';
-            icon.classList.replace('fa-eye-slash', 'fa-eye');
-        }
-    }
-
-    function changePassword() {
-        const newPass = document.getElementById('setNewPass').value;
-        if(newPass.length < 3) return showToast("Password minimal 3 karakter", 'error');
-        db.config.password = newPass;
-        saveData();
-        showToast("Password berhasil diubah!", 'success');
-        document.getElementById('setNewPass').value = '';
-    }
-
+  
+   
     function saveConfig() {
         db.config.name = document.getElementById('setShopName').value || 'KIOS MINI PRO';
         db.config.footer = document.getElementById('setShopFooter').value;
